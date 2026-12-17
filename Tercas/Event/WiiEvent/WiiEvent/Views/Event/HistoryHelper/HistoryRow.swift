@@ -19,7 +19,6 @@ struct HistoryRow: View {
             headerSection
             historySection
         }
-//        .padding(10)
     }
     
     
@@ -33,9 +32,7 @@ struct HistoryRow: View {
             }
             
             VStack(alignment: .leading) {
-                if let answerTo = history.answerTo {
-                    Text("Answer to: \(answerTo)")
-                }
+
                 if let ref = history.ref {
                     Text("Reference to: \(ref)")
                 }
@@ -55,7 +52,7 @@ struct HistoryRow: View {
             VStack(alignment: .leading/*, spacing: 5*/) {
                 HStack {
                     Image(systemName: "person.crop.square.filled.and.at.rectangle.fill").font(.headline)
-                    Text("ОТПРАВЛЕНО").bold()
+                    Text("Исходящий").bold()
                 }
                 
                 HStack {
@@ -91,6 +88,9 @@ struct HistoryRow: View {
                         Text("send Unit Id: \(sendUnitId)")
                     }
                 }
+                if let answerTo = history.answerTo {
+                    Text("Answer to: \(answerTo)")
+                }
             }
             .frame(maxWidth: .infinity)
             //        .padding()
@@ -105,7 +105,7 @@ struct HistoryRow: View {
     @ViewBuilder
     private var recvLetterSection: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text("ПОЛУЧЕНО")
+            Text("Входящий")
                 .bold()
             
             HStack {
@@ -194,11 +194,14 @@ struct HistoryRow: View {
     
     @ViewBuilder
     private var iconBody: some View {
-            Image(systemName: "shift")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 70, height: 70)
-                .rotationEffect(.degrees(90))
+        HStack(alignment: .center) {
+                Image(systemName: "arrow.triangle.2.circlepath")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 70, height: 70)
+            }
+        .frame(height: .infinity)
+        .border(.black) 
     }
 }
 

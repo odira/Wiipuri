@@ -175,6 +175,7 @@
 		D1C55A2D2C7E301A00AB75EC /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		D1CA167F2DFF080B0016C99B /* HistoryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryRow.swift; sourceTree = "<group>"; };
 		D1CA16822E032F860016C99B /* HistoryFieldsEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryFieldsEditor.swift; sourceTree = "<group>"; };
+		D1CE77B930C4BF520070C2CA /* WiiEvent.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = WiiEvent.xcodeproj; sourceTree = SOURCE_ROOT; };
 		D1D047C02E203E5A002025C2 /* EventModelFilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventModelFilterView.swift; sourceTree = "<group>"; };
 		D1D047C52E252AC3002025C2 /* Plan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plan.swift; sourceTree = "<group>"; };
 		D1D047C82E252ACC002025C2 /* PlanModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanModel.swift; sourceTree = "<group>"; };
@@ -253,6 +254,7 @@
 		D1387D602AFFB31600570446 = {
 			isa = PBXGroup;
 			children = (
+				D1CE77B930C4BF520070C2CA /* WiiEvent.xcodeproj */,
 				D1387D6B2AFFB31600570446 /* WiiEvent */,
 				D1387D6A2AFFB31600570446 /* Products */,
 				D1D890512CD2C7340052710D /* Frameworks */,
@@ -577,6 +579,11 @@
 			path = InfoHelper;
 			sourceTree = "<group>";
 		};
+		D1CE77BA30C4BF520070C2CA /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 		D1D047C42E252AA4002025C2 /* Plan */ = {
 			isa = PBXGroup;
 			children = (
@@ -761,6 +768,10 @@
 			productRefGroup = D1387D6A2AFFB31600570446 /* Products */;
 			projectDirPath = "";
 			projectReferences = (
+				{
+					ProductGroup = D1CE77BA30C4BF520070C2CA /* Products */;
+					ProjectRef = D1CE77B930C4BF520070C2CA /* WiiEvent.xcodeproj */;
+				},
 				{
 					ProductGroup = D1633747305B2069002E21A7 /* Products */;
 					ProjectRef = D1633745305B2069002E21A7 /* WiiKit.xcodeproj */;

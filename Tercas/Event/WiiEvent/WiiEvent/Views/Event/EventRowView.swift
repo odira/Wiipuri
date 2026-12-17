@@ -167,8 +167,8 @@ struct EventRowView: View {
 #Preview("Light Theme", traits: .sizeThatFitsLayout) {
     Group {
         EventRowView(for: Event.example)
-        EventRowView(for: Event.example)
-        EventRowView(for: Event.example)
+//        EventRowView(for: Event.example)
+//        EventRowView(for: Event.example)
     }
     .preferredColorScheme(.light)
     .environmentObject(DealModel.example)
@@ -179,8 +179,8 @@ struct EventRowView: View {
 #Preview("Dark Theme", traits: .sizeThatFitsLayout) {
     Group {
         EventRowView(for: Event.example)
-        EventRowView(for: Event.example)
-        EventRowView(for: Event.example)
+//        EventRowView(for: Event.example)
+//        EventRowView(for: Event.example)
     }
     .preferredColorScheme(.dark)
     .environmentObject(DealModel.example)
