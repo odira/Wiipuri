@@ -39,7 +39,7 @@ struct HistoryListView: View {
                     
                     ScrollViewReader { proxy in
                         ScrollView {
-                            LazyVStack(spacing: 30) {
+                            LazyVStack(spacing: 40) {
                                 ForEach(histories) { history in
                                     HistoryRow(history: history)
                                         .id(history.id)

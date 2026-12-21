@@ -30,70 +30,75 @@ struct HistoryRow: View {
                 iconBody
                 recvLetterSection
             }
-            
-            VStack(alignment: .leading) {
 
-                if let ref = history.ref {
+            if let ref = history.ref {
+                HStack {
                     Text("Reference to: \(ref)")
+                    Spacer()
                 }
-            }
-            .frame(maxWidth: .infinity)
-            .padding()
-            .overlay {
-                RoundedRectangle(cornerRadius: 3, style: .continuous)
-                    .fill(.clear)
-                    .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
+                .frame(maxWidth: .infinity)
+                .padding(5)
+                .overlay {
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .fill(.clear)
+                        .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
+                }
             }
         }
     }
     
     @ViewBuilder
     private var sendLetterSection: some View {
-            VStack(alignment: .leading/*, spacing: 5*/) {
-                HStack {
-                    Image(systemName: "person.crop.square.filled.and.at.rectangle.fill").font(.headline)
-                    Text("Исходящий").bold()
+            HStack {
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Image(systemName: "person.crop.square.filled.and.at.rectangle.fill").font(.headline)
+                        Text("Исходящий").bold()
+                    }
+                    
+                    HStack {
+                        if let sendLetterNum = history.sendLetterNum {
+                            Text(sendLetterNum)
+                                .font(.footnote)
+                                .padding(5)
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 5, style: .continuous)
+                                        .fill(.clear)
+                                        .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
+                                }
+                        } else {
+                            Text("UNDEFINED")
+                                .font(.footnote)
+                                .padding(5)
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 5, style: .continuous)
+                                        .fill(.clear)
+                                        .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
+                                }
+                        }
+                        if let recvLetterDate = history.recvLetterDate {
+                            Text(DateFormatter.normalDate.string(from: recvLetterDate))
+                        } else {
+                            Text("Дата")
+                        }
+                    }
+                    HStack {
+                        if let sendManufacturerId = history.sendManufacturerId {
+                            Text("send Manufacturer Id: \(sendManufacturerId)")
+                        }  else if let sendUnitId = history.sendUnitId {
+                            Text("send Unit Id: \(sendUnitId)")
+                        }
+                    }
+                    
+                    if let answerTo = history.answerTo {
+                        Text("Answer to: \(answerTo)")
+                    }
                 }
                 
-                HStack {
-                    if let sendLetterNum = history.sendLetterNum {
-                        Text(sendLetterNum)
-                            .font(.footnote)
-                            .padding(5)
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                    .fill(.clear)
-                                    .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
-                            }
-                    } else {
-                        Text("UNDEFINED")
-                            .font(.footnote)
-                            .padding(5)
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                    .fill(.clear)
-                                    .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
-                            }
-                    }
-                    if let recvLetterDate = history.recvLetterDate {
-                        Text(DateFormatter.normalDate.string(from: recvLetterDate))
-                    } else {
-                        Text("Дата")
-                    }
-                }
-                HStack {
-                    if let sendManufacturerId = history.sendManufacturerId {
-                        Text("send Manufacturer Id: \(sendManufacturerId)")
-                    }  else if let sendUnitId = history.sendUnitId {
-                        Text("send Unit Id: \(sendUnitId)")
-                    }
-                }
-                if let answerTo = history.answerTo {
-                    Text("Answer to: \(answerTo)")
-                }
+                Spacer()
             }
             .frame(maxWidth: .infinity)
-            //        .padding()
+            .padding(5)
             .overlay {
                 RoundedRectangle(cornerRadius: 3, style: .continuous)
                     .fill(.clear)
@@ -104,46 +109,49 @@ struct HistoryRow: View {
     
     @ViewBuilder
     private var recvLetterSection: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text("Входящий")
-                .bold()
-            
-            HStack {
-                if let recvLetterDate = history.recvLetterDate {
-                    Text(DateFormatter.normalDate.string(from: recvLetterDate))
-                } else {
-                    Text("Дата")
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Входящий")
+                    .bold()
+                
+                HStack {
+                    if let recvLetterDate = history.recvLetterDate {
+                        Text(DateFormatter.normalDate.string(from: recvLetterDate))
+                    } else {
+                        Text("Дата")
+                    }
+                    if let recvLetterNum = history.recvLetterNum {
+                        Text(recvLetterNum)
+                            .font(.footnote)
+                            .padding(5)
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 5, style: .continuous)
+                                    .fill(.clear)
+                                    .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
+                            }
+                    } else {
+                        Text("Письмо")
+                            .font(.footnote)
+                            .padding(5)
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 5, style: .continuous)
+                                    .fill(.clear)
+                                    .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
+                            }
+                    }
                 }
-                if let recvLetterNum = history.recvLetterNum {
-                    Text(recvLetterNum)
-                        .font(.footnote)
-                        .padding(5)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                .fill(.clear)
-                                .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
-                        }
-                } else {
-                    Text("Письмо")
-                        .font(.footnote)
-                        .padding(5)
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                .fill(.clear)
-                                .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
-                        }
+                HStack {
+                    if let recvManufacturerId = history.recvManufacturerId {
+                        Text("send Manufacturer Id: \(recvManufacturerId)")
+                    } else if let recvUnitId = history.recvUnitId {
+                        Text("send Unit Id: \(recvUnitId)")
+                    }
                 }
             }
-            HStack {
-                if let recvManufacturerId = history.recvManufacturerId {
-                    Text("send Manufacturer Id: \(recvManufacturerId)")
-                } else if let recvUnitId = history.recvUnitId {
-                    Text("send Unit Id: \(recvUnitId)")
-                }
-            }
+            Spacer()
         }
-        .frame(maxWidth: .infinity)
-        .padding()
+        .frame(maxWidth: .infinity, )
+        .padding(5)
         .overlay {
             RoundedRectangle(cornerRadius: 3, style: .continuous)
                 .fill(.clear)
@@ -155,6 +163,7 @@ struct HistoryRow: View {
     private var historySection: some View {
         VStack {
             Text(history.history)
+//                .bold()
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 .multilineTextAlignment(.leading)
                 .padding(5)
@@ -164,15 +173,18 @@ struct HistoryRow: View {
                         .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
                 }
             
-            Text(history.note ?? "")
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .multilineTextAlignment(.leading)
-                .padding(5)
-                .overlay {
-                    RoundedRectangle(cornerRadius: 5, style: .continuous)
-                        .fill(.clear)
-                        .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
-                }
+            if let note = history.note {
+                Text(note)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(.leading)
+                    .padding(5)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 5, style: .continuous)
+                            .fill(.clear)
+                            .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
+                    }
+            }
         }
         .frame(maxWidth: .infinity)
     }
@@ -181,7 +193,7 @@ struct HistoryRow: View {
     private var dateBody: some View {
         Text(DateFormatter.normalDate.string(from: history.date))
             .foregroundStyle(.blue)
-            .font(.title2)
+            .font(.title3)
             .bold()
             .background(.clear)
             .padding(5)
