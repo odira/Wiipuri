@@ -57,17 +57,21 @@ struct HistoryRow: View {
                     HStack {
                         Text(sendLetterNum)
                             .font(.headline).bold()
-                        if let recvLetterDate = history.recvLetterDate {
-                            Text(DateFormatter.normalDate.string(from: recvLetterDate))
-                                /*.font(.headline)*/.foregroundStyle(.blue)
+                        if let sendLetterDate = history.sendLetterDate {
+                            Text(DateFormatter.normalDate.string(from: sendLetterDate))
+                                .foregroundStyle(.blue)
                         }
                     }
                 }
                 if let answerTo = history.answerTo {
-                    Text("Answer to: \(answerTo)").foregroundStyle(.secondary)
+                    Text("Answer to: \(answerTo)")
+                        .foregroundStyle(.secondary)
+                        .font(.callout)
                 }
                 if let ref = history.ref {
-                    Text("Reference to: \(ref)").foregroundStyle(.secondary)
+                    Text("Reference to: \(ref)")
+                        .foregroundStyle(.secondary)
+                        .font(.callout)
                 }
             }
             
@@ -81,41 +85,28 @@ struct HistoryRow: View {
     @ViewBuilder
     private var recvLetterSection: some View {
         HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 5) {
-                Text("Входящий")
-                    .bold()
-                
+            VStack(alignment: .leading) {
                 HStack {
-                    if let recvLetterDate = history.recvLetterDate {
-                        Text(DateFormatter.normalDate.string(from: recvLetterDate))
-                    } else {
-                        Text("Дата")
-                    }
-                    if let recvLetterNum = history.recvLetterNum {
-                        Text(recvLetterNum)
-                            .font(.footnote)
-                            .padding(5)
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                    .fill(.clear)
-                                    .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
-                            }
-                    } else {
-                        Text("Письмо")
-                            .font(.footnote)
-                            .padding(5)
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                    .fill(.clear)
-                                    .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
-                            }
-                    }
+                    Image(systemName: "arrow.forward.square.fill").font(.title3)
+                    Text("Входящий").bold().font(.headline)
                 }
-                HStack {
-                    if let recvManufacturerId = history.recvManufacturerId {
-                        Text("send Manufacturer Id: \(recvManufacturerId)")
-                    } else if let recvUnitId = history.recvUnitId {
-                        Text("send Unit Id: \(recvUnitId)")
+                
+                Divider()
+                
+                if let recvManufacturerId = history.recvManufacturerId {
+                    Text("recv Manufacturer Id: \(recvManufacturerId)")
+                }  else if let recvUnitId = history.recvUnitId {
+                    Text("recv Unit Id: \(recvUnitId)")
+                }
+                
+                if let recvLetterNum = history.recvLetterNum {
+                    HStack {
+                        Text(recvLetterNum)
+                            .font(.headline).bold()
+                        if let recvLetterDate = history.recvLetterDate {
+                            Text(DateFormatter.normalDate.string(from: recvLetterDate))
+                                .foregroundStyle(.blue)
+                        }
                     }
                 }
             }
@@ -135,13 +126,14 @@ struct HistoryRow: View {
         VStack {
             Text(history.history)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .bold()
                 .multilineTextAlignment(.leading)
                 .padding(5)
             
             if let note = history.note {
                 Text(note)
-                    .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
             }
         }
