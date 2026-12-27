@@ -114,11 +114,6 @@ struct HistoryRow: View {
         }
         .frame(maxWidth: .infinity, )
         .padding(5)
-        .overlay {
-            RoundedRectangle(cornerRadius: 3, style: .continuous)
-                .fill(.clear)
-                .stroke(Color.secondary.opacity(0.5), lineWidth: 1)
-        }
     }
     
     @ViewBuilder
